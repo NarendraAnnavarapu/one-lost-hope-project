@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Lost Items</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/lost_items.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My Found Items</h1>
+
+    <div class="items">
+
+        {% if items %}
+
+            {% for item in items %}
+
+            <div class="card">
+
+              <img src="{{ url_for('static', filename='uploads/found/' + item[7]) }}">
+
+                <h2>{{ item[2] }}</h2>
+
+                <p><b>Colour:</b> {{ item[10] }}</p>
+
+                <p><b>Location:</b> {{ item[5] }}</p>
+
+                <p><b>Date:</b> {{ item[6] }}</p>
+
+                <p><b>Description:</b> {{ item[4] }}</p>
+
+                <p class="status">
+                <b>Status:</b> {{ item[8] }}
+                </p>
+
+               <a href="/view-found/{{ item[0] }}">
+                  <button class="view-btn">
+                      View Details
+                  </button>
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <h2 class="empty">
+             No Found Items Uploaded
+            </h2>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

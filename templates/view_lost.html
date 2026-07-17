@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost Item Details</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/view_lost.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <img src="{{ url_for('static', filename='uploads/lost/' + item[8]) }}">
+
+        <div class="details">
+
+            <h1>{{ item[2] }}</h1>
+
+            <p><b>🎨 Colour :</b> {{ item[3] }}</p>
+
+            <p><b>📍 Location :</b> {{ item[6] }}</p>
+
+            <p><b>📅 Lost Date :</b> {{ item[7] }}</p>
+
+            <p><b>📝 Description :</b></p>
+
+            <p>{{ item[5] }}</p>
+
+            <br>
+        
+        
+
+            <a href="/chat/{{ item[0] }}" class="chat-btn">
+                                   💬 Chat
+            </a>
+            <br>
+
+            <a href="/lost-items">
+                <button class="back-btn">⬅ Back</button>
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

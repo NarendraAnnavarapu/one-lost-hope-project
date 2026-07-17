@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Lost Item</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/upload.css') }}">
+</head>
+
+<body>
+
+<div class="upload-container">
+
+    <h1>Upload Lost Item</h1>
+
+    <form action="/upload-lost"
+      method="POST"
+      enctype="multipart/form-data">
+
+        <div class="upload-box">
+
+            <label for="photo">Item Photo</label>
+
+            <div class="photo-upload">
+
+                <img
+                 id="previewImage"
+                 src="{{ url_for('static', filename='images/upload.png') }}"
+                 alt="Preview">
+
+                <input
+                 type="file"
+                 id="photo"
+                 name = "photo"
+                 accept="image/*"
+                 hidden>
+
+                <button
+                 type="button"
+                 onclick="document.getElementById('photo').click()">
+
+                     Choose Photo
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="input-box">
+
+            <label>Item Name</label>
+
+            <input
+                type="text"
+                name = "item_name"
+                placeholder="Enter Item Name"
+                required>
+
+        </div>
+
+        <div class="input-box">
+
+            <label>Item Colour</label>
+
+            <input
+                type="text"
+                name = "item_colour"
+                placeholder="Enter Item Colour"
+                required>
+
+        </div>
+
+        <div class="input-box">
+
+            <label>Lost Location</label>
+
+            <input
+                type="text"
+                name ="location"
+                placeholder="Enter Lost Location"
+                required>
+
+        </div>
+
+        <div class="input-box">
+
+            <label>Lost Date</label>
+
+            <input
+                type="date"
+                name = "lost_date"
+                required>
+
+        </div>
+
+        <div class="input-box">
+
+            <label>Lost Time</label>
+
+            <input
+                type="time"
+                name = "lost_time">
+
+        </div>
+
+        <div class="input-box">
+
+            <label>Description</label>
+
+            <textarea
+                name = "description"
+                rows="5"
+                placeholder="Describe your lost item"
+                required></textarea>
+
+        </div>
+
+        <button type="submit">
+
+            Upload Lost Item
+
+        </button>
+
+    </form>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+
+
+</body>
+</html>

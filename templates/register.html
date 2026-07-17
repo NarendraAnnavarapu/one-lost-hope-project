@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>One Lost Hope - Register</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/premium_background.css') }}"
+    />
+
+    <script src="{{ url_for('static', filename='js/premium_background.js') }}"></script>
+  </head>
+
+  <body>
+    <!-- ================= Premium Animated Background ================= -->
+
+    <div class="space">
+      <div class="aurora"></div>
+
+      <div class="moon"></div>
+
+      <div class="cloud cloud1"></div>
+      <div class="cloud cloud2"></div>
+      <div class="cloud cloud3"></div>
+
+      <div class="sparkle" style="left: 12%; top: 35%"></div>
+      <div
+        class="sparkle"
+        style="left: 28%; top: 22%; animation-delay: 1s"
+      ></div>
+      <div
+        class="sparkle"
+        style="left: 45%; top: 60%; animation-delay: 2s"
+      ></div>
+      <div
+        class="sparkle"
+        style="left: 63%; top: 30%; animation-delay: 3s"
+      ></div>
+      <div
+        class="sparkle"
+        style="left: 82%; top: 48%; animation-delay: 4s"
+      ></div>
+
+      <div id="stars"></div>
+
+      <div id="meteors"></div>
+    </div>
+
+    <div class="mouse-light"></div>
+
+    <div class="login-container glass-card">
+      <div class="glass-line">
+        <h1>One Lost Hope</h1>
+        <p>Create Your Account</p>
+      </div>
+
+      <form action="/register" method="POST">
+        <label>Full Name</label>
+        <input
+          type="text"
+          name="full_name"
+          placeholder="Enter your full name"
+          required
+        />
+
+        <label>Age</label>
+        <input
+          type="number"
+          name="age"
+          placeholder="Enter your age"
+          min="1"
+          max="120"
+          required
+        />
+
+        <label>Gender</label>
+        <select name="gender" required>
+          <option value="">Select Gender</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+
+        <label>Email Address</label>
+
+        <input
+          type="email"
+          name="email"
+          id="email"
+          placeholder="Enter your email"
+          required
+        />
+
+        <button
+          type="button"
+          id="sendOtpBtn"
+          style="margin-top: 10px; width: 100%"
+        >
+          Verify Email with OTP
+        </button>
+
+        <div id="otpSection" style="display: none">
+          <label style="margin-top: 15px">Enter OTP</label>
+
+          <input
+            type="text"
+            id="otp"
+            maxlength="6"
+            placeholder="Enter 6-digit OTP"
+          />
+
+          <button
+            type="button"
+            id="verifyOtpBtn"
+            style="margin-top: 10px; width: 100%"
+          >
+            Verify OTP
+          </button>
+        </div>
+
+        <p
+          id="otpMessage"
+          style="text-align: center; font-weight: bold; margin-top: 10px"
+        ></p>
+
+        <label>Phone Number</label>
+        <input
+          type="tel"
+          name="phone"
+          id="phone"
+          placeholder="Enter your phone number"
+          maxlength="10"
+          required
+          disabled
+        />
+
+        <label>Create New Password</label>
+        <input
+          type="password"
+          name="password"
+          placeholder="Create password"
+          required
+        />
+
+        <label>Confirm Password</label>
+        <input
+          type="password"
+          name="confirm_password"
+          placeholder="Confirm password"
+          required
+        />
+
+        <button type="submit" id="registerBtn" disabled>Create Account</button>
+
+        <p style="text-align: center; margin-top: 20px">
+          Already have an account?
+          <a href="/">Login</a>
+        </p>
+      </form>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='js/premium_background.js') }}"></script>
+  </body>
+</html>

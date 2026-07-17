@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notifications</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/notifications.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🔔 Notifications</h1>
+
+    {% if notifications %}
+
+        {% for notification in notifications %}
+
+        <div class="card">
+
+            <h2>{{ notification[2] }}</h2>
+
+            <p>{{ notification[3] }}</p>
+
+            <small>{{ notification[5] }}</small>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <h2>No Notifications</h2>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>

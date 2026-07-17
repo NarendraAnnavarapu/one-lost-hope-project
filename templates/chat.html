@@ -1,0 +1,235 @@
+<!doctype html>
+<html>
+  <head>
+    <title>{{ item_name }} Chat</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/chat.css') }}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  </head>
+  <body>
+    <div class="chat-container">
+      <!-- Header -->
+      <div class="chat-header">
+        <h2>💬 {{ item_name }}</h2>
+
+        <h3>{{ receiver[0] }}</h3>
+
+        {% if receiver[1] == 1 %}
+        <span class="online">🟢 Online</span>
+        {% else %}
+        <span class="offline"> ⚫ Last Seen : {{ receiver[2] }} </span>
+        {% endif %}
+      </div>
+
+      <!-- Messages -->
+      <div class="chat-box" id="chatBox">
+        {% for msg in messages %} {% if msg[0] == session["user_id"] %}
+
+        <div class="my-message">
+          <p>{{ msg[2] }}</p>
+          {% if msg[5] %}
+          <img
+            src="{{ url_for('static', filename='uploads/chat/' + msg[5]) }}"
+            class="chat-image">
+            {% endif %}
+          {% if msg[6] and msg[7] %}
+
+          <div
+            class="map-preview"
+            data-lat="{{ msg[6] }}"
+            data-lng="{{ msg[7] }}"
+          ></div>
+
+          <a
+            href="https://www.google.com/maps?q={{ msg[6] }},{{ msg[7] }}"
+            target="_blank"
+            class="location-link"
+          >
+            📍 Open in Google Maps
+          </a>
+
+          {% endif %}
+
+          <small>
+            {{ msg[3].strftime("%I:%M %p") }} {% if msg[4] == 1 %}
+            <span class="read-tick">✓✓</span>
+            {% else %}
+            <span class="sent-tick">✓</span>
+            {% endif %}
+          </small>
+        </div>
+
+        {% else %}
+
+        <div class="other-message">
+          <p>{{ msg[2] }}</p>
+          {% if msg[5] %}
+          <img
+            src="{{ url_for('static', filename='uploads/chat/' + msg[5]) }}"
+            class="chat-image"
+          />
+          {% endif %} {% if msg[6] and msg[7] %}
+
+          <a
+            href="https://www.google.com/maps?q={{ msg[6] }},{{ msg[7] }}"
+            target="_blank"
+            class="location-link"
+          >
+            📍 Open Location
+          </a>
+
+          {% endif %}
+
+          <small>{{ msg[3].strftime("%I:%M %p") }}</small>
+        </div>
+
+        {% endif %} {% endfor %}
+      </div>
+
+      <!-- Send Message -->
+      <form
+        action="/send-message"
+        method="POST"
+        enctype="multipart/form-data"
+        class="chat-form"
+      >
+        <input type="hidden" name="receiver_id" value="{{ receiver_id }}" />
+
+        <input type="hidden" name="item_id" value="{{ item_id }}" />
+
+        <input
+          type="text"
+          name="message"
+          placeholder="Type a message..."
+          autocomplete="off"
+          required
+        />
+
+        <label for="imageUpload" class="image-btn"> 📷 </label>
+
+        <input
+          type="file"
+          id="imageUpload"
+          name="image"
+          accept="image/*"
+          hidden
+        />
+
+        <img id="previewImage" class="preview-image" style="display: none" />
+
+        <button type="button" id="locationBtn" class="location-btn">📍</button>
+
+        <input type="hidden" name="latitude" id="latitude" />
+
+        <input type="hidden" name="longitude" id="longitude" />
+
+        <button type="submit">Send</button>
+      </form>
+    </div>
+
+    <script>
+      const chatBox = document.getElementById("chatBox");
+      chatBox.scrollTop = chatBox.scrollHeight;
+    </script>
+
+    <script>
+      document.querySelectorAll(".chat-image").forEach(function (img) {
+        img.onclick = function () {
+          window.open(this.src, "_blank");
+        };
+      });
+    </script>
+
+    <script>
+      const upload = document.getElementById("imageUpload");
+
+      const preview = document.getElementById("previewImage");
+
+      upload.onchange = function () {
+        const file = this.files[0];
+
+        if (file) {
+          preview.src = URL.createObjectURL(file);
+
+          preview.style.display = "block";
+        }
+      };
+    </script>
+
+    <script>
+      const locationBtn = document.getElementById("locationBtn");
+
+      locationBtn.onclick = function () {
+        if (navigator.geolocation) {
+          navigator.geolocation.getCurrentPosition(
+            function (position) {
+              document.getElementById("latitude").value =
+                position.coords.latitude;
+
+              document.getElementById("longitude").value =
+                position.coords.longitude;
+
+              alert("📍 Location Selected Successfully");
+            },
+
+            function () {
+              alert("Location Permission Denied");
+            },
+          );
+        } else {
+          alert("Geolocation is not supported.");
+        }
+      };
+    </script>
+
+    <script>
+
+document.querySelectorAll(".map-preview").forEach(function(mapDiv){
+
+    const lat = mapDiv.dataset.lat;
+
+    const lng = mapDiv.dataset.lng;
+
+    const map = L.map(mapDiv,{
+
+        zoomControl:false,
+        dragging:false,
+        scrollWheelZoom:false,
+        doubleClickZoom:false,
+        touchZoom:false
+
+    }).setView([lat,lng],15);
+
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            attribution:"© OpenStreetMap"
+        }
+    ).addTo(map);
+
+    L.marker([lat,lng]).addTo(map);
+
+    mapDiv.onclick=function(){
+
+        window.open(
+            "https://www.google.com/maps?q="+lat+","+lng,
+            "_blank"
+        );
+
+    };
+
+});
+
+</script>
+
+
+  </body>
+</html>

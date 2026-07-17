@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Matched Lost Items</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/match.css') }}">
+
+</head>
+
+<body>
+
+
+<div class="container">
+
+<h1>🤝 Matched Lost Items</h1>
+
+
+<div class="matches">
+
+
+{% if matches %}
+
+
+{% for match in matches %}
+
+
+<div class="card">
+
+
+<div class="images">
+
+<img src="{{ url_for('static', filename='uploads/lost/' + match[5]) }}">
+
+<img src="{{ url_for('static', filename='uploads/found/' + match[9]) }}">
+
+</div>
+
+
+<h2>
+{{ match[1] }}
+</h2>
+
+
+<p>
+<b>Found Item:</b>
+{{ match[8] }}
+</p>
+
+
+<p>
+<b>Location:</b>
+{{ match[3] }}
+</p>
+
+
+<p class="score">
+Match Score:
+{{ match[6] }}%
+</p>
+
+
+<p class="status">
+Status:
+🔵 {{ match[7] }}
+</p>
+
+
+</div>
+
+
+{% endfor %}
+
+
+{% else %}
+
+<h2>No Matches Found</h2>
+
+{% endif %}
+
+
+</div>
+
+</div>
+
+
+</body>
+</html>

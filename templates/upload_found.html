@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Found Item | One Lost Hope</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/upload_found.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🟢 Upload Found Item</h1>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <div class="message">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form action="/upload-found" method="POST" enctype="multipart/form-data">
+
+        <label>Photo</label>
+        <input type="file" name="photo" required>
+
+        <label>Item Name</label>
+        <input type="text" name="item_name" required>
+
+        <label>Item Colour</label>
+        <input type="text" name="item_colour" required>
+
+        <label>Found Location</label>
+        <input type="text" name="location" required>
+
+        <label>Found Date</label>
+        <input type="date" name="found_date" required>
+
+        <label>Description</label>
+        <textarea name="description" rows="5" required></textarea>
+
+        <button type="submit">
+            Upload Found Item
+        </button>
+
+    </form>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/upload_found.js') }}"></script>
+
+</body>
+</html>

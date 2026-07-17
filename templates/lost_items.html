@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Lost Items</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/lost_items.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My Lost Items</h1>
+
+    <div class="items">
+
+        {% if items %}
+
+            {% for item in items %}
+
+            <div class="card">
+
+                <img src="{{ url_for('static', filename='uploads/lost/' + item[8]) }}">
+
+                <h2>{{ item[2] }}</h2>
+
+                <p><b>Colour:</b> {{ item[3] }}</p>
+
+                <p><b>Location:</b> {{ item[6] }}</p>
+
+                <p><b>Date:</b> {{ item[7] }}</p>
+
+                <p><b>Description:</b>{{ item[5] }}</p>
+
+                <a href="/view-lost/{{ item[0] }}">
+                    <button>View Details</button>
+                </a>
+
+                <button class="delete-btn">Delete</button>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <h2>No Lost Items Uploaded</h2>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

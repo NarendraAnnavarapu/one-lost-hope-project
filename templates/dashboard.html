@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | One Lost Hope</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/dashboard.css') }}"
+    />
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <!-- ================= Sidebar ================= -->
+
+    <div class="sidebar">
+      <div class="profile">
+        <label for="profilePhoto">
+          {% if profile and profile[0] %}
+
+          <img
+            src="{{ url_for('static', filename='uploads/profile/' + profile[0]) }}"
+            class="profile-img"
+            id="profilePreview"
+          />
+
+          {% else %}
+
+          <img
+            src="{{ url_for('static', filename='images/profile.jpg') }}"
+            class="profile-img"
+            id="profilePreview"
+          />
+
+          {% endif %}
+        </label>
+
+        <input type="file" id="profilePhoto" accept="image/*" hidden />
+
+        <h3>{{ session["user_name"] }}</h3>
+      </div>
+
+      <!-- Search -->
+
+      <div class="sidebar-search">
+
+    <span class="search-icon">
+        🔍
+    </span>
+
+    <input 
+    type="text"
+    id="menuSearch"
+    placeholder="Search menu..."
+    >
+
+</div>
+
+      <!-- Menu -->
+
+      <ul>
+        <li>
+          <a href="/dashboard" data-lang="dashboard"> 🏠 Dashboard </a>
+        </li>
+
+        <li>
+          <a href="/upload-lost" data-lang="upload_lost">
+            ⬆ Upload Lost Item
+          </a>
+        </li>
+
+        <li>
+          <a href="/upload-found" data-lang="upload_found">
+            ⬆ Upload Found Item
+          </a>
+        </li>
+
+        <li>
+          <a href="/lost-items" data-lang="lost_items"> 📦 Lost Items </a>
+        </li>
+
+        <li>
+          <a href="/found-items" data-lang="found_items"> 📍 Found Items </a>
+        </li>
+
+        <li>
+          <a href="/match-lost" data-lang="match_lost"> 🤝 Match Lost Items </a>
+        </li>
+
+        <li>
+          <a href="/match-found" data-lang="match_found">
+            ✅ Match Found Items
+          </a>
+        </li>
+
+        <li>
+          <a href="/messages" data-lang="chats">
+            <span id="chatText"> 💬 Chats </span>
+            {% if unread_count > 0 %}
+
+            <span class="badge" id="chatBadge"> {{ unread_count }} </span>
+
+            {% endif %}
+          </a>
+        </li>
+
+        <li>
+          <a href="/profile" data-lang="profile"> 👤 Profile </a>
+        </li>
+
+        <li class="dropdown" id="languageDropdown">
+           🌐 Language / భాషను ఎంచుకోండి ▼ 
+
+          <ul class="submenu language-menu">
+            <li>
+              <button id="english" class="language-btn english-btn">
+                🇬🇧 English
+              </button>
+            </li>
+
+            <li>
+              <button id="telugu" class="language-btn telugu-btn">
+                🇮🇳 తెలుగు
+              </button>
+            </li>
+          </ul>
+        </li>
+
+        <li class="dropdown" id="themeDropdown">
+          <span data-lang="theme"> 🎨 Theme ▼ </span>
+          <ul class="submenu">
+            <li>
+              <button id="lightMode" class="theme-btn light-btn">
+                ☀ Light Mode
+              </button>
+            </li>
+
+            <li>
+              <button id="darkMode" class="theme-btn dark-btn">
+                🌙 Dark Mode
+              </button>
+            </li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="/logout" data-lang="logout"> 🚪 Logout </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+      {% with messages = get_flashed_messages() %} {% if messages %} {% for
+      message in messages %}
+      <div class="success-message" id="successMessage">{{ message }}</div>
+      {% endfor %} {% endif %} {% endwith %}
+
+      <!-- Welcome Box -->
+      <div class="topbar">
+        <div class="welcome">
+          <h1 data-lang="welcome">Welcome To One Lost Hope</h1>
+
+          <h2 class="username">{{ session["user_name"] }}</h2>
+        </div>
+
+        <!-- Notification Button -->
+        <!-- Notification Button -->
+
+        <!-- Animated Icons -->
+        <div class="animation">
+          <img
+            src="{{ url_for('static', filename='images/dashboard/bags.png') }}"
+          />
+          <img
+            src="{{ url_for('static', filename='images/dashboard/books.png') }}"
+          />
+          <img
+            src="{{ url_for('static', filename='images/dashboard/bottles.png') }}"
+          />
+          <img
+            src="{{ url_for('static', filename='images/dashboard/certificates.png') }}"
+          />
+          <img
+            src="{{ url_for('static', filename='images/dashboard/earbuds.png') }}"
+          />
+          <img
+            src="{{ url_for('static', filename='images/dashboard/laptops.png') }}"
+          />
+          <img
+            src="{{ url_for('static', filename='images/dashboard/phone.png') }}"
+          />
+          <img
+            src="{{ url_for('static', filename='images/dashboard/purse.png') }}"
+          />
+          <img
+            src="{{ url_for('static', filename='images/dashboard/rings.png') }}"
+          />
+          <img
+            src="{{ url_for('static', filename='images/dashboard/watches.png') }}"
+          />
+        </div>
+      </div>
+
+      <div class="notification-section">
+        <a href="/notifications" class="notification-btn"> 🔔 Notifications </a>
+      </div>
+
+      <!-- Statistics Cards -->
+      <div class="cards">
+        <div class="card">
+          <h2 data-lang="lost_items">Lost Items</h2>
+          <h1>{{ lost_count }}</h1>
+        </div>
+
+        <div class="card">
+          <h2 data-lang="found_items">Found Items</h2>
+
+          <h1>{{ found_count }}</h1>
+        </div>
+
+        <div class="card">
+          <h2 data-lang="matched_items">Matched Items</h2>
+
+          <h1>{{ matched_count }}</h1>
+        </div>
+      </div>
+
+      <!-- Recent Posts -->
+      <div class="feed-section">
+        <h2 data-lang="recent_items">Recent Lost & Found Items</h2>
+
+        <div class="posts">
+          {% for item in recent_feed %}
+
+          <div class="post">
+            {% if item[6] == "Lost" %}
+
+            <img
+              src="{{ url_for('static', filename='uploads/lost/' + item[5]) }}"
+            />
+
+            <h3>🔴 Lost</h3>
+
+            {% else %}
+
+            <img
+              src="{{ url_for('static', filename='uploads/found/' + item[5]) }}"
+            />
+
+            <h3 class="found">🟢 Found</h3>
+
+            {% endif %}
+
+            <div class="post-content">
+              <h2>{{ item[1] }}</h2>
+
+              <p><b>Colour:</b> {{ item[2] }}</p>
+
+              <p><b>Location:</b> {{ item[3] }}</p>
+
+              <p><b>Date:</b> {{ item[4] }}</p>
+              {% if item[6] == "Lost" %}
+
+              <a href="/view-lost/{{ item[0] }}" class="view-btn">
+                View Details
+              </a>
+
+              {% else %}
+
+              <a href="/view-found/{{ item[0] }}" class="view-btn">
+                View Details
+              </a>
+
+              {% endif %}
+            </div>
+          </div>
+
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const successMessage = document.getElementById("successMessage");
+
+      if (successMessage) {
+        setTimeout(function () {
+          successMessage.style.opacity = "0";
+          successMessage.style.transition = "0.5s";
+
+          setTimeout(function () {
+            successMessage.remove();
+          }, 500);
+        }, 10000);
+      }
+
+      const languageDropdown = document.getElementById("languageDropdown");
+
+      languageDropdown.onclick = function () {
+        this.classList.toggle("active");
+      };
+    </script>
+
+    <script>
+      function updateUnreadBadge() {
+        fetch("/unread-count")
+          .then((response) => response.json())
+          .then((data) => {
+            const badge = document.getElementById("chatBadge");
+
+            if (data.count > 0) {
+              if (badge) {
+                badge.innerHTML = data.count;
+              }
+            } else {
+              if (badge) {
+                badge.style.display = "none";
+              }
+            }
+          });
+      }
+
+      setInterval(updateUnreadBadge, 5000);
+    </script>
+
+    <script>
+      document.getElementById("darkMode").onclick = function () {
+        document.body.classList.add("dark");
+
+        localStorage.setItem("theme", "dark");
+      };
+
+      document.getElementById("lightMode").onclick = function () {
+        document.body.classList.remove("dark");
+
+        localStorage.setItem("theme", "light");
+      };
+
+      // Page load appudu saved theme
+
+      let savedTheme = localStorage.getItem("theme");
+
+      if (savedTheme == "dark") {
+        document.body.classList.add("dark");
+      }
+    </script>
+
+    <script>
+      const themeDropdown = document.getElementById("themeDropdown");
+
+      themeDropdown.onclick = function () {
+        this.classList.toggle("active");
+      };
+
+      const translations = {
+        english: {
+          dashboard: "🏠 Dashboard",
+          upload_lost: "⬆ Upload Lost Item",
+          upload_found: "⬆ Upload Found Item",
+          lost_items: "📦 Lost Items",
+          found_items: "📍 Found Items",
+          match_lost: "🤝 Match Lost Items",
+          match_found: "✅ Match Found Items",
+          chats: "💬 Chats",
+          profile: "👤 Profile",
+          logout: "🚪 Logout",
+
+          language: "🌐 Language / Select Language ▼",
+          theme: "🎨 Theme ▼",
+
+          welcome: "Welcome To One Lost Hope",
+
+          notifications: "🔔 Notifications",
+
+          matched_items: "Matched Items",
+
+          recent_items: "Recent Lost & Found Items",
+        },
+
+        telugu: {
+          dashboard: "🏠 డాష్‌బోర్డ్",
+          upload_lost: "⬆ కోల్పోయిన వస్తువు అప్లోడ్",
+          upload_found: "⬆ దొరికిన వస్తువు అప్లోడ్",
+
+          lost_items: "📦 కోల్పోయిన వస్తువులు",
+          found_items: "📍 దొరికిన వస్తువులు",
+
+          match_lost: "🤝 సరిపోలిన కోల్పోయిన వస్తువులు",
+
+          match_found: "✅ సరిపోలిన దొరికిన వస్తువులు",
+
+          chats: "💬 చాట్స్",
+
+          profile: "👤 ప్రొఫైల్",
+
+          logout: "🚪 లాగ్ అవుట్",
+
+          language: "🌐 భాషను ఎంచుకోండి ▼",
+
+          theme: "🎨 థీమ్ ▼",
+
+          welcome: "One Lost Hope కి స్వాగతం",
+
+          notifications: "🔔 నోటిఫికేషన్స్",
+
+          matched_items: "సరిపోలిన వస్తువులు",
+
+          recent_items: "ఇటీవల కోల్పోయిన & దొరికిన వస్తువులు",
+        },
+      };
+
+      function changeLanguage(lang) {
+        document.querySelectorAll("[data-lang]").forEach(function (element) {
+          let key = element.getAttribute("data-lang");
+
+          element.innerHTML = translations[lang][key];
+        });
+
+        localStorage.setItem("language", lang);
+      }
+
+      document.getElementById("english").onclick = function () {
+        changeLanguage("english");
+      };
+
+      document.getElementById("telugu").onclick = function () {
+        changeLanguage("telugu");
+      };
+
+      let savedLanguage = localStorage.getItem("language") || "english";
+
+      changeLanguage(savedLanguage);
+    </script>
+  </body>
+</html>

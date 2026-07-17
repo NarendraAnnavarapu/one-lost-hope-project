@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>💬 My Chats</title>
+</head>
+<body>
+
+<h2>💬 My Chats</h2>
+
+{% if chats %}
+
+    {% for chat in chats %}
+
+    <div style="border:1px solid #ccc;padding:15px;margin:15px;border-radius:10px;">
+
+        {% if chat[7] %}
+
+                 <img
+                src="{{ url_for('static', filename='uploads/profile/' + chat[7]) }}"
+                style="
+                 width:60px;
+                  height:60px;
+                border-radius:50%;
+                object-fit:cover;">
+
+                {% else %}
+
+                    <img
+                 src="{{ url_for('static', filename='images/profile.jpg') }}"
+              style="
+                    width:60px;
+               height:60px;
+                   border-radius:50%;
+                  object-fit:cover;">
+
+                    {% endif %}
+
+        <h3>{{ chat[4] }}</h3>
+
+        <p>
+            <b>Owner :</b>
+            {{ chat[5] }}
+        </p>
+
+        <p>
+            <b>Last Message :</b>
+            {{ chat[1] if chat[1] else "No messages yet" }}
+        </p>
+
+        <p>
+            <b>Time :</b>
+            {{ chat[2].strftime("%I:%M %p") }}
+        </p>
+
+        {% if chat[3] > 0 %}
+            <span style="
+                background:red;
+                color:white;
+                padding:4px 10px;
+                border-radius:20px;
+                font-weight:bold;">
+                {{ chat[3] }}
+            </span>
+        {% endif %}
+
+        <br><br>
+
+        <a href="/chat/{{ chat[0] }}">
+            <button>Open Chat</button>
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+{% else %}
+
+<h3>No Chats Yet</h3>
+
+{% endif %}
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Profile | One Lost Hope</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/profile.css') }}">
+
+</head>
+<body>
+
+<div class="profile-container">
+
+    <div class="profile-card">
+
+    {% if user[5] %}
+
+<img
+src="{{ url_for('static', filename='uploads/profile/' + user[5]) }}"
+class="profile-photo">
+
+{% else %}
+
+<img
+src="{{ url_for('static', filename='images/profile.jpg') }}"
+class="profile-photo">
+
+{% endif %}
+
+        <h2>{{ user[0] }}</h2>
+
+        <table>
+
+            <tr>
+                <td><b>👤 Full Name</b></td>
+                <td>{{ user[0] }}</td>
+            </tr>
+
+            <tr>
+                <td><b>🎂 Age</b></td>
+                <td>{{ user[1] }}</td>
+            </tr>
+
+            <tr>
+                <td><b>🚻 Gender</b></td>
+                <td>{{ user[2] }}</td>
+            </tr>
+
+            <tr>
+                <td><b>📧 Email</b></td>
+                <td>{{ user[3] }}</td>
+            </tr>
+
+            <tr>
+                <td><b>📱 Phone</b></td>
+                <td>{{ user[4] }}</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+    <div class="stats">
+
+        <div class="box">
+            <h3>📦 Lost Items</h3>
+            <h1>{{ lost_count }}</h1>
+        </div>
+
+        <div class="box">
+            <h3>📍 Found Items</h3>
+            <h1>{{ found_count }}</h1>
+        </div>
+
+        <div class="box">
+            <h3>🤝 Matched</h3>
+            <h1>{{ matched_count }}</h1>
+        </div>
+
+    </div>
+
+    <div class="buttons">
+
+        <a href="/edit-profile">
+            <button>Edit Profile</button>
+        </a>
+
+        <button>Change Password</button>
+
+        <a href="/dashboard">
+            <button>⬅ Back</button>
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
