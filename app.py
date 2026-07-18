@@ -77,6 +77,18 @@ def register():
     gender = request.form["gender"]
     email = request.form["email"]
     phone = request.form["phone"]
+    
+    cursor.execute(
+    "SELECT id FROM users WHERE phone=%s",
+    (phone,)
+)
+
+    existing_phone = cursor.fetchone()
+
+    if existing_phone:
+      flash("Phone number already exists. Please try another number.")
+      return render_template("register.html")
+
     password = request.form["password"]
     confirm_password = request.form["confirm_password"]
 
@@ -144,7 +156,7 @@ def forgot_password():
 
         db.commit()
 
-        send_otp_email(email,  otp)
+        send_otp_email(email,  otp ,"forgot")
 
         flash("OTP Sent Successfully")
 
@@ -260,7 +272,7 @@ def send_register_otp():
     session["register_email"] = email
     session["register_otp"] = str(otp)
 
-    send_otp_email(email, user[1],otp)
+    send_otp_email(email, otp,"register")
 
     return jsonify({
         "status": "success",
@@ -385,6 +397,7 @@ def dashboard():
 
     profile = cursor.fetchone()
     
+    print("PROFILE =",profile)
     
     return render_template(
     "dashboard.html",
@@ -410,93 +423,159 @@ def logout():
     session.clear()
     return redirect("/")
 
+def send_otp_email(receiver_email, otp, purpose):
 
-def send_otp_email(receiver_email, otp):
     try:
-        subject = "One Lost Hope - Password Reset OTP"
 
-        body = f"""
-Hello, 😊 👋🏻
+        if purpose == "register":
+
+            subject = "One Lost Hope - Email Verification OTP"
+
+            body = f"""
+Hello 👋,
 
 Welcome to One Lost Hope!
 
+Thank you for creating an account with us.
 
-Please do not share this code with anyone.
+To complete your registration, please verify your email address.
 
-If you did not enters otp , you can safely ignore this email.
- 
- Your email verification,
- 
- OTP is: 🔐  {otp}
+Your Email Verification OTP:
+
+🔐 {otp}
 
 This OTP is valid for 5 minutes.
 
+If you did not create this account, you can safely ignore this email.
 
 Regards,
 ✨ One Lost Hope Team
-
 """
 
+
+        elif purpose == "forgot":
+
+            subject = "One Lost Hope - Password Reset OTP"
+
+            body = f"""
+Hello 👋,
+
+You requested a password reset for your One Lost Hope account.
+
+Your Password Reset OTP:
+
+🔐 {otp}
+
+This OTP is valid for 5 minutes.
+
+If you did not request this password reset, please ignore this email. Your account remains secure.
+
+Regards,
+✨ One Lost Hope Team
+"""
+
+
         message = MIMEText(body)
+
         message["Subject"] = subject
         message["From"] = EMAIL_ADDRESS
         message["To"] = receiver_email
 
-        server = smtplib.SMTP("smtp.gmail.com", 587)
+
+        server = smtplib.SMTP("smtp.gmail.com",587)
+
         server.starttls()
-        server.login(EMAIL_ADDRESS, EMAIL_APP_PASSWORD)
+
+        server.login(
+            EMAIL_ADDRESS,
+            EMAIL_APP_PASSWORD
+        )
+
         server.send_message(message)
+
         server.quit()
+
 
         print("OTP Email Sent Successfully")
 
+
     except Exception as e:
-        print("Email Error:", e)
+
+        print("Email Error:",e)
         
 def create_notification(user_id, title, message):
 
-     cursor.execute("""
+         cursor.execute("""
         INSERT INTO notifications
-        (user_id, title, message)
-        VALUES (%s,%s,%s)
-        """, (user_id, title, message))
+        (
+            user_id,
+            title,
+            message
+        )
+        VALUES
+        (%s, %s, %s)
+    """,
+    (
+        user_id,
+        title,
+        message
+    ))
 
-     db.commit()
-
+         db.commit()
+    
+    
 def send_match_email(receiver_email, item_name):
 
     try:
 
-        subject = "One Lost Hope - Match Found"
+        subject = "One Lost Hope - Possible Match Found"
 
         body = f"""
-Hello,
+Hello 👋,
 
 Good News!
 
 A possible match has been found for your item.
 
-Item Name : {item_name}
+Item Name:
+{item_name}
 
-Please login to One Lost Hope and verify it.
+Please login to One Lost Hope and verify the match.
 
-Thank You,
-One Lost Hope Team
+Thank you for using our platform.
+
+Regards,
+✨ One Lost Hope Team
 """
 
+
         message = MIMEText(body)
+
         message["Subject"] = subject
         message["From"] = EMAIL_ADDRESS
         message["To"] = receiver_email
 
-        server = smtplib.SMTP("smtp.gmail.com",587)
+
+        server = smtplib.SMTP("smtp.gmail.com", 587)
+
         server.starttls()
-        server.login(EMAIL_ADDRESS,EMAIL_APP_PASSWORD)
+
+        server.login(
+            EMAIL_ADDRESS,
+            EMAIL_APP_PASSWORD
+        )
+
         server.send_message(message)
+
         server.quit()
 
+
+        print("Match Email Sent Successfully")
+
+
     except Exception as e:
-        print(e)
+
+        print("Match Email Error:", e)
         
         # ---------------- upload-lost ----------------
         
@@ -557,10 +636,67 @@ def upload_lost():
 
     cursor.execute(sql, values)
     db.commit()
+    
+    cursor.execute(
+           """
+             SELECT email
+            FROM users
+          WHERE id=%s
+             """,
+    (session["user_id"],)
+    )
+
+    user_email = cursor.fetchone()[0]
+
+
+    send_lost_email(
+    user_email,
+    item_name
+            )
 
     flash("Lost Item Uploaded Successfully")
 
     return redirect("/dashboard")
+
+def send_lost_email(receiver_email,item_name):
+
+    subject="One Lost Hope - Lost Item Report Submitted"
+
+    body=f"""
+Hello 👋,
+
+Your lost item report has been submitted successfully.
+
+Item Name:
+{item_name}
+
+Our team will notify you if a possible match is found.
+
+Thank you for using One Lost Hope.
+
+Regards,
+✨ One Lost Hope Team
+"""
+
+    message=MIMEText(body)
+
+    message["Subject"]=subject
+    message["From"]=EMAIL_ADDRESS
+    message["To"]=receiver_email
+
+
+    server=smtplib.SMTP("smtp.gmail.com",587)
+
+    server.starttls()
+
+    server.login(
+    EMAIL_ADDRESS,
+    EMAIL_APP_PASSWORD
+    )
+
+    server.send_message(message)
+
+    server.quit()
 
 
 
@@ -692,10 +828,33 @@ def upload_found():
     )
 
     cursor.execute(sql, values)
+
     db.commit()
 
+
+# -------- Send Found Item Email --------
+
+    cursor.execute(
+     """
+    SELECT email
+    FROM users
+    WHERE id=%s
+    """,
+    (session["user_id"],)
+     )
+
+    user_email = cursor.fetchone()[0]
+
+
+    send_found_email(
+    user_email,
+    item_name
+    )
+
+
     check_matching(cursor.lastrowid)
-    
+
+
     flash("Found Item Uploaded Successfully")
 
     return redirect("/found-items")
@@ -1294,6 +1453,8 @@ def edit_profile():
     age = request.form["age"]
     gender = request.form["gender"]
     phone = request.form["phone"]
+    
+
     
     profile_photo = request.files.get("profile_photo")
 
